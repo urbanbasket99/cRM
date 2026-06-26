@@ -1,4 +1,5 @@
 import StatusBadge from "./StatusBadge";
+import { Pencil, Trash2 } from "lucide-react";
 
 export default function LeadTable({
     leads,
@@ -28,18 +29,27 @@ export default function LeadTable({
                 <StatusBadge status={lead.status} />
               </td>
               <td className="p-4">
-  <button
-    onClick={() => onEdit(lead)}
-    className="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700"
-  >
-    Edit
-  </button>
-  <button
-    onClick={() => onDelete(lead)}
-    className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 ml-2"
->
-    Delete
-</button>
+ <td className="p-4">
+  <div className="flex gap-2">
+
+    <button
+      onClick={() => onEdit(lead)}
+      className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg"
+    >
+      <Pencil size={16} />
+      Edit
+    </button>
+
+    <button
+      onClick={() => onDelete(lead)}
+      className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg"
+    >
+      <Trash2 size={16} />
+      Delete
+    </button>
+
+  </div>
+</td>
 </td>
             </tr>
           ))}

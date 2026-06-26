@@ -9,6 +9,7 @@ export default function Leads() {
   const [search, setSearch] = useState("");
   const [editingLead, setEditingLead] = useState(null);
   const [deleteLead, setDeleteLead] = useState(null);
+ 
   // Load leads from LocalStorage only once
   const [leads, setLeads] = useState(() => {
     const savedLeads = localStorage.getItem("leads");
@@ -96,19 +97,18 @@ const handleEdit = (lead) => {
 
   setShowModal(true);
 };
+
 const handleDelete = (lead) => {
-    setDeleteLead(lead);
+  setDeleteLead(lead);
 };
 const confirmDelete = () => {
+  setLeads((prev) =>
+    prev.filter((lead) => lead.id !== deleteLead.id)
+  );
 
-    setLeads(
-        leads.filter(
-            lead => lead.id !== deleteLead.id
-        )
-    );
-
-    setDeleteLead(null);
+  setDeleteLead(null);
 };
+
   return (
     <div>
       {/* Header */}
@@ -135,9 +135,9 @@ const confirmDelete = () => {
 
       {/* Leads Table */}
 <LeadTable
-    leads={filteredLeads}
-    onEdit={handleEdit}
-    onDelete={handleDelete}
+  leads={filteredLeads}
+  onEdit={handleEdit}
+  onDelete={handleDelete}
 />
       {/* Add Lead Modal */}
     <LeadFormModal
@@ -149,9 +149,10 @@ const confirmDelete = () => {
   mode="add"
 />
 <DeleteConfirmModal
-    isOpen={!!deleteLead}
-    onClose={() => setDeleteLead(null)}
-    onConfirm={confirmDelete}
+  isOpen={!!deleteLead}
+  leadName={deleteLead?.company}
+  onClose={() => setDeleteLead(null)}
+  onConfirm={confirmDelete}
 />
     </div>
   );

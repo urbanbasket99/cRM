@@ -5,6 +5,7 @@ export default function DeleteConfirmModal({
   isOpen,
   onClose,
   onConfirm,
+  leadName,
 }) {
   return (
     <Modal
@@ -12,11 +13,20 @@ export default function DeleteConfirmModal({
       onClose={onClose}
       title="Delete Lead"
     >
-      <p className="text-gray-600 mb-6">
-        Are you sure you want to delete this lead?
+      <p className="text-gray-700">
+        Are you sure you want to delete
       </p>
 
-      <div className="flex justify-end gap-3">
+      <p className="font-bold text-lg mt-2">
+        {leadName}
+      </p>
+
+      <p className="text-red-600 mt-3">
+        This action cannot be undone.
+      </p>
+
+      <div className="flex justify-end gap-3 mt-6">
+
         <Button
           variant="secondary"
           onClick={onClose}
@@ -30,7 +40,9 @@ export default function DeleteConfirmModal({
         >
           Delete
         </Button>
+
       </div>
+
     </Modal>
   );
 }
