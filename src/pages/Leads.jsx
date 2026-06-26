@@ -2,8 +2,13 @@ import { useState, useEffect } from "react";
 import { Users, Plus, X } from "lucide-react";
 import LeadTable from "../components/leads/LeadTable";
 import LeadFormModal from "../components/leads/LeadFormModal";
+import SearchBar from "../components/leads/SearchBar";
+import DeleteConfirmModal from "../components/leads/DeleteConfirmModal";
 
 export default function Leads() {
+  const [search, setSearch] = useState("");
+  const [editingLead, setEditingLead] = useState(null);
+  const [deleteLead, setDeleteLead] = useState(null);
   // Load leads from LocalStorage only once
   const [leads, setLeads] = useState(() => {
     const savedLeads = localStorage.getItem("leads");
@@ -34,37 +39,76 @@ export default function Leads() {
 
   const handleSave = () => {
     // Simple validation
-    if (
-      !formData.company.trim() ||
-      !formData.contact.trim() ||
-      !formData.phone.trim()
-    ) {
-      alert("Please fill all required fields.");
-      return;
-    }
+   if (editingLead) {
 
-    const newLead = {
-      id: Date.now(),
-      company: formData.company,
-      contact: formData.contact,
-      phone: formData.phone,
-      email: formData.email,
-      status: formData.status,
-    };
+  const updatedLeads = leads.map((lead) =>
+    lead.id === editingLead.id
+      ? { ...lead, ...formData }
+      : lead
+  );
 
-    setLeads((prev) => [...prev, newLead]);
+  setLeads(updatedLeads);
 
-    setFormData({
-      company: "",
-      contact: "",
-      phone: "",
-      email: "",
-      status: "New",
-    });
+} else {
 
-    setShowModal(false);
+  const newLead = {
+    id: Date.now(),
+    ...formData,
   };
 
+  setLeads([...leads, newLead]);
+
+}
+
+setEditingLead(null);
+
+setFormData({
+  company: "",
+  contact: "",
+  phone: "",
+  email: "",
+  status: "New",
+});
+
+setShowModal(false);
+  };
+
+  const filteredLeads = leads.filter((lead) => {
+  const searchText = search.toLowerCase();
+
+  return (
+    lead.company.toLowerCase().includes(searchText) ||
+    lead.contact.toLowerCase().includes(searchText) ||
+    lead.phone.includes(search)
+  );
+});
+const handleEdit = (lead) => {
+
+  setEditingLead(lead);
+
+  setFormData({
+    company: lead.company,
+    contact: lead.contact,
+    phone: lead.phone,
+    email: lead.email,
+    status: lead.status,
+  });
+
+  setShowModal(true);
+};
+const handleDelete = (lead) => {
+    setDeleteLead(lead);
+};
+const confirmDelete = () => {
+
+    setLeads(
+        leads.filter(
+            lead => lead.id !== deleteLead.id
+        )
+    );
+
+    setDeleteLead(null);
+};
   return (
     <div>
       {/* Header */}
@@ -82,10 +126,19 @@ export default function Leads() {
           Add Lead
         </button>
       </div>
+<div className="flex justify-between items-center mb-5">
+  <SearchBar
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+</div>
 
       {/* Leads Table */}
-      <LeadTable leads={leads} />
-
+<LeadTable
+    leads={filteredLeads}
+    onEdit={handleEdit}
+    onDelete={handleDelete}
+/>
       {/* Add Lead Modal */}
     <LeadFormModal
   isOpen={showModal}
@@ -94,6 +147,11 @@ export default function Leads() {
   onChange={handleChange}
   onSave={handleSave}
   mode="add"
+/>
+<DeleteConfirmModal
+    isOpen={!!deleteLead}
+    onClose={() => setDeleteLead(null)}
+    onConfirm={confirmDelete}
 />
     </div>
   );
