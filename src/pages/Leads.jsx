@@ -4,17 +4,17 @@ import LeadTable from "../components/leads/LeadTable";
 import LeadFormModal from "../components/leads/LeadFormModal";
 import SearchBar from "../components/leads/SearchBar";
 import DeleteConfirmModal from "../components/leads/DeleteConfirmModal";
+import { useLeadContext } from "../context/LeadContext";
+import { createLead } from "../models/leadModel";
 
 export default function Leads() {
+  
   const [search, setSearch] = useState("");
   const [editingLead, setEditingLead] = useState(null);
   const [deleteLead, setDeleteLead] = useState(null);
- 
+
   // Load leads from LocalStorage only once
-  const [leads, setLeads] = useState(() => {
-    const savedLeads = localStorage.getItem("leads");
-    return savedLeads ? JSON.parse(savedLeads) : [];
-  });
+ const { leads, setLeads } = useLeadContext();
 
   const [showModal, setShowModal] = useState(false);
 
@@ -52,10 +52,7 @@ export default function Leads() {
 
 } else {
 
-  const newLead = {
-    id: Date.now(),
-    ...formData,
-  };
+ const newLead = createLead(formData);
 
   setLeads([...leads, newLead]);
 
@@ -108,6 +105,8 @@ const confirmDelete = () => {
 
   setDeleteLead(null);
 };
+
+ const newLead = createLead(formData);
 
   return (
     <div>

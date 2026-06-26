@@ -2,6 +2,7 @@ import Modal from "../common/Modal";
 import Input from "../common/Input";
 import Select from "../common/Select";
 import Button from "../common/Button";
+import { LEAD_STATUS_OPTIONS } from "../../constants/leadStatus";
 
 export default function LeadFormModal({
   isOpen,
@@ -55,14 +56,7 @@ export default function LeadFormModal({
         name="status"
         value={formData.status}
         onChange={onChange}
-        options={[
-          "New",
-          "Contacted",
-          "Qualified",
-          "Proposal Sent",
-          "Won",
-          "Lost",
-        ]}
+       options={LEAD_STATUS_OPTIONS}
       />
 
       <div className="flex justify-end mt-6">

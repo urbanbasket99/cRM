@@ -1,66 +1,108 @@
-import { Users, Clock3, Phone, FileText, BarChart3 } from "lucide-react";
+import {
+  Users,
+  UserCheck,
+  FileText,
+  Trophy,
+  ClipboardList,
+} from "lucide-react";
 
 import DashboardCard from "../components/dashboard/DashboardCard";
-import PageHeader from "../components/common/PageHeader";
+import DashboardSection from "../components/dashboard/DashboardSection";
+import TodaysFollowups from "../components/dashboard/TodaysFollowups";
+import SalesPipeline from "../components/dashboard/SalesPipeline";
+import RecentLeads from "../components/dashboard/RecentLeads";
+import QuickActions from "../components/dashboard/QuickActions";
+
+import useDashboard from "../hooks/useDashboard";
 
 export default function Dashboard() {
-
-  // Temporary values
-  // Later these will come from LeadContext
-  const dashboardData = {
-    newLeads: 5,
-    pendingLeads: 12,
-    followUps: 4,
-    quotations: 8,
-    totalLeads: 25,
-  };
+  const stats = useDashboard();
 
   return (
     <div>
 
-      <PageHeader
-        title="Dashboard"
-        subtitle="Welcome to CRM Pro"
-      />
+      {/* Header */}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
+      <div className="mb-8">
 
-        <DashboardCard
-          title="New Leads"
-          value={dashboardData.newLeads}
-          icon={<Users size={28} />}
-          color="bg-blue-600"
-        />
+        <h1 className="text-4xl font-bold text-gray-800">
+          Good Morning 👋
+        </h1>
 
-        <DashboardCard
-          title="Pending Leads"
-          value={dashboardData.pendingLeads}
-          icon={<Clock3 size={28} />}
-          color="bg-yellow-500"
-        />
-
-        <DashboardCard
-          title="Today's Follow Ups"
-          value={dashboardData.followUps}
-          icon={<Phone size={28} />}
-          color="bg-green-600"
-        />
-
-        <DashboardCard
-          title="Quotations"
-          value={dashboardData.quotations}
-          icon={<FileText size={28} />}
-          color="bg-purple-600"
-        />
-
-        <DashboardCard
-          title="Total Leads"
-          value={dashboardData.totalLeads}
-          icon={<BarChart3 size={28} />}
-          color="bg-red-600"
-        />
+        <p className="text-gray-500 mt-2">
+          Welcome to CRM Pro Dashboard
+        </p>
 
       </div>
+
+      {/* Follow-ups */}
+
+      <DashboardSection title="Today's Follow-ups">
+        <TodaysFollowups />
+      </DashboardSection>
+
+      {/* Dashboard Cards */}
+
+      <DashboardSection title="Overview">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
+
+          <DashboardCard
+            title="New Leads"
+            value={stats.newLeads}
+            icon={<Users />}
+            color="text-blue-600"
+          />
+
+          <DashboardCard
+            title="Qualified"
+            value={stats.qualifiedLeads}
+            icon={<UserCheck />}
+            color="text-green-600"
+          />
+
+          <DashboardCard
+            title="Proposal"
+            value={stats.proposalLeads}
+            icon={<FileText />}
+            color="text-orange-500"
+          />
+
+          <DashboardCard
+            title="Won"
+            value={stats.wonLeads}
+            icon={<Trophy />}
+            color="text-yellow-500"
+          />
+
+          <DashboardCard
+            title="Total Leads"
+            value={stats.totalLeads}
+            icon={<ClipboardList />}
+            color="text-purple-600"
+          />
+
+        </div>
+
+      </DashboardSection>
+
+      {/* Sales Pipeline */}
+
+      <DashboardSection title="Sales Pipeline">
+        <SalesPipeline stats={stats} />
+      </DashboardSection>
+
+      {/* Recent Leads */}
+
+      <DashboardSection title="Recent Leads">
+        <RecentLeads leads={stats.recentLeads} />
+      </DashboardSection>
+
+      {/* Quick Actions */}
+
+      <DashboardSection title="Quick Actions">
+        <QuickActions />
+      </DashboardSection>
 
     </div>
   );
